@@ -58,12 +58,9 @@ its tab and choose **Pin**, so it stays put as you click around.
 
 ## 5. Personalize it
 
-In a terminal, go into the vault folder and start Claude:
-
-```bash
-cd my-vault
-claude
-```
+Open the **Claude desktop app** and start a Claude Code session in your
+`my-vault` folder. (No desktop app? A terminal works the same: `cd my-vault`,
+then `claude`.)
 
 Then type `/setup`. Claude interviews you (name, institution, research areas),
 fills in the vault's placeholders, and tells you what works right away.

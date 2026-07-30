@@ -1,8 +1,8 @@
 # Getting started
 
-You've run `/setup` (if not: open a terminal in the vault folder, run
-`claude`, type `/setup`). This page is about the *workflow* — the handful of
-habits the vault is built around.
+You've run `/setup` (if not: start a Claude Code session in the vault folder —
+the Claude desktop app, or `claude` in a terminal — and type `/setup`). This
+page is about the *workflow* — the handful of habits the vault is built around.
 
 ## Pin Home
 
@@ -127,8 +127,9 @@ tasks, unprocessed stubs. Five minutes of reading keeps the vault honest.
 
 ## Talking to Claude in the vault
 
-Run `claude` in the vault folder and just ask. Some example asks and the
-skills they map to:
+Start a Claude Code session in the vault folder — the **Claude desktop app**
+(or `claude` in a terminal; Home's buttons open one for you) — and just ask.
+Some example asks and the skills they map to:
 
 | You say | Skill |
 |---|---|
@@ -140,8 +141,8 @@ skills they map to:
 | "What changed in my vault this week?" | `/weekly-review` |
 
 That includes the **advanced setup** itself: instead of following
-[docs/SETUP-ADVANCED.md](docs/SETUP-ADVANCED.md) by hand, run `claude` in the
-vault folder and say:
+[docs/SETUP-ADVANCED.md](docs/SETUP-ADVANCED.md) by hand, start a Claude Code
+session in the vault folder and say:
 
 > Set up the machinery layer for me — follow docs/SETUP-ADVANCED.md.
 
