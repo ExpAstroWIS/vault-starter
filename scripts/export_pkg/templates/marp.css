@@ -1,0 +1,10 @@
+/* @theme notebook */
+@import 'default';
+
+section {
+  font-family: 'DejaVu Sans', 'Helvetica Neue', sans-serif;
+  font-size: 26px;
+  padding: 56px;
+}
+section h1 { font-size: 1.4em; }
+section[dir='rtl'] { text-align: right; }

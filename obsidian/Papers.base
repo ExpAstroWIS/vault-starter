@@ -1,0 +1,72 @@
+filters:
+  and:
+    - file.tags.contains("Papers")
+    - '!file.tags.contains("Bibtex")'
+    - "!paper_title.isEmpty()"
+views:
+  - type: table
+    name: All papers
+    order:
+      - file.name
+      - paper_authors
+      - paper_year
+      - paper_title
+      - file.mtime
+      - file.embeds
+    sort:
+      - property: file.mtime
+        direction: DESC
+      - property: file.embeds
+        direction: DESC
+    columnSize:
+      note.paper_year: 59
+      note.paper_title: 383
+    cardSize: 200
+    rowHeight: medium
+  - type: table
+    name: My papers
+    filters:
+      and:
+        - paper_authors.join(", ").contains("Author")
+    order:
+      - file.name
+      - paper_authors
+      - paper_year
+      - paper_title
+      - file.mtime
+      - created
+    sort:
+      - property: created
+        direction: DESC
+      - property: file.embeds
+        direction: ASC
+      - property: paper_year
+        direction: DESC
+      - property: paper_authors
+        direction: ASC
+    columnSize:
+      note.paper_year: 108
+      note.paper_title: 541
+    rowHeight: medium
+  - type: table
+    name: 📚 Reading queue
+    filters:
+      and:
+        - read_status == "to-read" || read_status == "skimmed"
+    order:
+      - file.name
+      - paper_authors
+      - paper_year
+      - paper_title
+      - read_status
+      - priority
+    sort:
+      - property: priority
+        direction: ASC
+      - property: file.name
+        direction: ASC
+    columnSize:
+      note.paper_year: 59
+      note.paper_title: 383
+    cardSize: 200
+    rowHeight: medium

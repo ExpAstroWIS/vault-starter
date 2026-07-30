@@ -1,0 +1,53 @@
+# What sync-from-vault.py copies from the vault into this template repo.
+# Personal-string rules + denylist live VAULT-SIDE in <vault>/.claude/sync/ — not here.
+copy:
+  - .claude/skills
+  - scripts
+  - templates
+  - obsidian/Papers.base
+  - obsidian/_kb_related.js
+  # Projectify board: the two dataviewjs views embedded by Home and project notes.
+  # The board's CSS ships as .obsidian/snippets/_projectify_board.css (enabled via
+  # appearance.json's enabledCssSnippets); the vault's root-level
+  # obsidian/_projectify_board.css is a near-duplicate whose only extra rules
+  # target the Kanban plugin, which the starter does not ship.
+  - obsidian/_projectify_board.js
+  - obsidian/_projectify_tasklist.js
+  # Reading queue: the interactive read_status view + the note that embeds it.
+  - obsidian/_reading_queue.js
+  - obsidian/Reading queue.md
+  - .obsidian/app.json
+  - .obsidian/appearance.json
+  - .obsidian/backlink.json
+  - .obsidian/core-plugins.json
+  - .obsidian/hotkeys.json
+  - .obsidian/page-preview.json
+  - .obsidian/templates.json
+  - .obsidian/types.json
+  - .obsidian/plugins
+  - .obsidian/snippets
+  - .obsidian/themes
+
+strip:
+  - .claude/skills/setup            # template-owned (authored here, not synced)
+  - .obsidian/community-plugins.json  # template-owned curated list (with .obsidian/daily-notes.json)
+  - .obsidian/plugins/calendar        # not shipped: core Daily notes covers the journal flow
+  - .obsidian/plugins/obsidian-kanban # not shipped: unused in the starter
+  - .obsidian/plugins/extended-graph  # not shipped: unused in the starter
+  - .claude/sync
+  - scripts/config.local
+  - scripts/kb-related.service      # systemd unit is machine-specific; SETUP-ADVANCED shows one
+  - scripts/kb_pkg/index            # built index artifacts
+  - scripts/enrich_pkg/make_bundles.py   # one-off dated migration helper, personal themes
+  # Summarizer-agent contract for the one-off bulk paper-enrichment run. Its
+  # "relevance lens" is a list of the maintainer's own research themes and papers.
+  # Its only consumers were make_bundles.py (stripped above) and a dated plan note
+  # that never ships; nothing in the shipped skills or scripts reads it (the enrich
+  # route in notebook-maintenance carries its own instructions), so it is dropped
+  # rather than replaced by a genericized copy.
+  - scripts/enrich_pkg/AGENT_PROMPT.md
+
+flag:
+  - .claude/skills/deadlines/SKILL.md    # references specific proposal cycles — review each sync
+  - .claude/skills/citations/SKILL.md    # tracks the user's own papers — review each sync
+  - .obsidian/plugins                    # plugin data.json files may embed vault paths — review on change

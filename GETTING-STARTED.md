@@ -1,0 +1,117 @@
+# Getting started
+
+You've run `/setup` (if not: open a terminal in the vault folder, run
+`claude`, type `/setup`). This page is about the *workflow* — the handful of
+habits the vault is built around.
+
+## Pin Home
+
+Open `obsidian/Home.md`, then right-click its tab and choose **Pin**. A pinned
+tab stays open instead of being replaced when you click a link, so Home keeps
+working as your dashboard — the status bar, the agenda, and the Projects board
+are always one click away. Drag the tab to the far left too, and Home is always
+the first thing you see.
+
+## Daily and meeting notes
+
+Dated notes live in `obsidian/journal/`, named `YYYY-MM-DD.md` (a meeting gets
+a suffix: `2026-07-30 - Alice.md`). The core **Daily notes** plugin creates
+and opens them — click the calendar icon in the left ribbon, or run *Daily
+notes: Open today's daily note* from the command palette (Ctrl/Cmd-P). Write
+meetings, ideas, and decisions there; everything else in the vault links back
+to these dates.
+
+## Papers
+
+Each paper is a *pair* of notes in `obsidian/papers/`: a summary note
+(`Author et al (2024) - Title.md`) and a matching BibTeX note. Don't create
+them by hand — give Claude an identifier:
+
+> `/newpaper` arXiv:2401.01234
+
+It fetches the metadata and PDF, writes both notes with tags and links, and
+files the PDF in `papers/` (PDFs stay on your machine — they're never
+committed to git). The `Papers` Base (open `obsidian/Papers.base`) is your
+library view. `/newpaper` needs the machinery layer —
+[docs/SETUP-ADVANCED.md](docs/SETUP-ADVANCED.md).
+
+## Projects and tasks
+
+Projects live on the **board** under `## Projects` on `Home` — one card per
+project with its open tasks listed underneath, and a ☐ next to each task you
+click to complete it. You don't build the notes by hand:
+
+1. **Capture.** Click **🗂 Project** in Home's status bar. You get a note tagged
+   `projectify` — give it a title and a plain checklist. (Any note tagged
+   `projectify` with a checklist works, however you made it.)
+2. **Convert.** Click **🧹** in Home's status bar, or type `/note2project` in
+   Claude Code. Claude shows you the project name, category, and task list for
+   approval, then writes a project note in `obsidian/` plus one task note per
+   item under `obsidian/tasks/<Project name>/`.
+3. **Work it.** The project shows up as a card on the board right away. Each
+   card's **+** adds a task, **🔮** parks the project as *future*, **📥**
+   archives it; the toolbar filters by status and category and re-sorts by
+   priority or due date. **＋ New project** skips the capture step entirely.
+
+Give a task a `due` date and it also appears in Home's **📅 Agenda** (open the
+*Agenda · Recently touched* panel). Half-formed thoughts go through **➕ Inbox** —
+those notes collect in the board's **Inbox** column until you file them.
+
+Papers have the same idea for reading: the **📚 Reading queue** note, linked from
+the 📚 stat in Home's status bar, lists everything you've marked `to-read` so you
+can tick items off as read or skimmed.
+
+## Capture from the web
+
+Optional, and worth the five minutes: the official **Obsidian Web Clipper**
+browser extension saves a web page straight into this vault as a note, so a
+conference call, a job ad, or a blog post lands in your notebook instead of a
+browser bookmark you'll never reopen.
+
+1. Install it from [obsidian.md/clipper](https://obsidian.md/clipper) — Chrome,
+   Firefox, Safari, and Edge are all supported.
+2. In the extension's settings, point it at **this vault**.
+3. Set the save location to `obsidian/`, and add the tag `Inbox` to its default
+   template.
+
+Step 3 is what makes it fit the rest of the vault: a clipped page arrives tagged
+`Inbox`, so it shows up in the **Inbox** column of Home's board exactly like a
+**➕ Inbox** capture, waiting to be triaged into a project, a paper, or a note of
+its own. Set it up once per browser you actually clip from.
+
+## The weekly-review habit
+
+Once a week, type `/weekly-review`. Claude writes a dated note surveying what
+changed in the last 7 days: recent notes, stale projects, due and overdue
+tasks, unprocessed stubs. Five minutes of reading keeps the vault honest.
+
+## Talking to Claude in the vault
+
+Run `claude` in the vault folder and just ask. Some example asks and the
+skills they map to:
+
+| You say | Skill |
+|---|---|
+| "What do my notes say about common-envelope evolution?" | `/ask` |
+| "Add this paper: arXiv:2401.01234" | `/newpaper` |
+| "Summarize Monday's meeting note" | `/digest` |
+| "What's new on arXiv in my areas this week?" | `/arxiv-digest` |
+| "Turn my 'conference todo' note into a project" | `/note2project` |
+| "What changed in my vault this week?" | `/weekly-review` |
+
+## The commit-your-vault habit
+
+Your clone is **your own git repository** — committing is how your notes get
+versioned. Commit regularly; the easiest way is to ask Claude:
+
+> commit my vault
+
+Regular commits are also what makes pulling template updates a clean merge —
+see [docs/UPDATING.md](docs/UPDATING.md).
+
+## Conventions
+
+Claude follows the vault's house rules — frontmatter fields, wikilinks,
+labeling AI-generated text, changelog callouts — which live in
+[CLAUDE.md](CLAUDE.md). Skim it once so you recognize what Claude is doing on
+your behalf.

@@ -1,0 +1,8 @@
+{
+  "cssTheme": "Minimal",
+  "enabledCssSnippets": [
+    "dashboard",
+    "eisenhower",
+    "_projectify_board"
+  ]
+}

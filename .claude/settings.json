@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(**)",
+      "Bash(git status:*)",
+      "Bash(git log:*)",
+      "Bash(git diff:*)"
+    ]
+  }
+}

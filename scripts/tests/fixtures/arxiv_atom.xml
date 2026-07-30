@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <entry>
+    <id>http://arxiv.org/abs/2502.99999v1</id>
+    <title>A Very New Preprint Title</title>
+    <summary>  This is the abstract of a brand new preprint.  </summary>
+    <published>2025-02-20T00:00:00Z</published>
+    <author><name>Jane Q. Researcher</name></author>
+    <author><name>John Coauthor</name></author>
+  </entry>
+</feed>

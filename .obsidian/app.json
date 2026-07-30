@@ -1,0 +1,17 @@
+{
+  "userIgnoreFilters": [
+    "paperonly.html_backup/",
+    "research.html_backup/",
+    "research.html",
+    "paperonly.html",
+    "research.html_backup/*"
+  ],
+  "newFileLocation": "folder",
+  "newFileFolderPath": "obsidian",
+  "attachmentFolderPath": "images",
+  "defaultViewMode": "preview",
+  "livePreview": false,
+  "propertiesInDocument": "source",
+  "showLineNumber": false,
+  "rightToLeft": false
+}

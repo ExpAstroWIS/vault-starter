@@ -1,0 +1,9 @@
+{"response": {"numFound": 1, "docs": [{
+  "bibcode": "2023ApJS..267....8A",
+  "title": ["Robust Data-driven Metallicities for 175 Million Stars from Gaia XP Spectra"],
+  "author": ["Andrae, René", "Voss, Hans-Walter", "Chandra, Vedant"],
+  "year": "2023",
+  "abstract": "We derive and publish data-driven estimates of stellar metallicity.",
+  "doi": ["10.3847/1538-4365/acd53e"],
+  "esources": ["PUB_HTML", "PUB_PDF", "EPRINT_HTML", "EPRINT_PDF"]
+}]}}

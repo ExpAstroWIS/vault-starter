@@ -1,0 +1,109 @@
+/* Projectify board styling — multi-row grid + readable category lane colours.
+   Install: copy this file to <vault>/.obsidian/snippets/projectify-board.css
+   then enable it under Settings → Appearance → CSS snippets. */
+
+/* The lanes live in the scroll-container that is the board's direct child;
+   make THAT a wrapping grid (the board element holds only that one child). */
+.projectify-grid .kanban-plugin__board,
+.projectify-grid .kanban-plugin__board > div {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+.projectify-grid .kanban-plugin__board > div {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  grid-auto-rows: min-content;
+  gap: 12px;
+  align-items: start;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+/* Let each lane fill its grid track rather than the plugin's fixed width. */
+.projectify-grid .kanban-plugin__lane-wrapper,
+.projectify-grid .kanban-plugin__lane {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+/* Dark header text — readable on the light category backgrounds.
+   The whole header subtree is forced dark (the title text node varies
+   by Kanban version), but ONLY the header — card bodies keep their own
+   colours. */
+.projectify-grid .kanban-plugin__lane-header-wrapper,
+.projectify-grid .kanban-plugin__lane-header-wrapper * {
+  color: #1a1a1a !important;
+}
+
+/* Per-lane category colours (order matches the board's emitted lanes). */
+.projectify-grid .kanban-plugin__lane-wrapper:nth-child(1) > div { background-color: #d9d9ff; }
+.projectify-grid .kanban-plugin__lane-wrapper:nth-child(2) > div { background-color: #ffffd9; }
+.projectify-grid .kanban-plugin__lane-wrapper:nth-child(3) > div { background-color: #d9ffeb; }
+.projectify-grid .kanban-plugin__lane-wrapper:nth-child(4) > div { background-color: #ffd9ff; }
+.projectify-grid .kanban-plugin__lane-wrapper:nth-child(5) > div { background-color: #ffffd9; }
+.projectify-grid .kanban-plugin__lane-wrapper:nth-child(6) > div { background-color: #ffffd9; }
+.projectify-grid .kanban-plugin__lane-wrapper:nth-child(7) > div { background-color: #d9ffeb; }
+.projectify-grid .kanban-plugin__lane-wrapper:nth-child(8) > div { background-color: #ffffd9; }
+.projectify-grid .kanban-plugin__lane-wrapper:nth-child(9) > div { background-color: #eeeeee; }
+
+/* Full-window width for the Live Board note (frontmatter:
+   cssclasses: [projectify-wide]) — lifts the readable-line-length cap
+   in both reading view and live preview. */
+.markdown-preview-view.projectify-wide .markdown-preview-sizer {
+  max-width: none !important;
+}
+.markdown-source-view.is-readable-line-width .cm-content.projectify-wide,
+.cm-content.projectify-wide {
+  max-width: none !important;
+}
+.markdown-source-view.is-readable-line-width .cm-content.projectify-wide .cm-line,
+.cm-content.projectify-wide .cm-line {
+  max-width: none !important;
+}
+
+/* Hide the properties panel on notes with cssclass `props-collapsed` (e.g.
+   Home) — reading view and live preview. Edit the frontmatter via Source mode. */
+.props-collapsed .metadata-container {
+  display: none !important;
+}
+
+/* Minimal sizes dataviewjs containers to fit-content (centered), so blocks
+   narrower than a full line (the collapsed Agenda panel) indent/center, and the
+   board doesn't fill a wide/maximized window. Make Home's dataview containers
+   fill their `.el-pre` wrapper (which keeps Minimal's comfortable side padding). */
+.props-collapsed .block-language-dataviewjs {
+  width: 100% !important;
+}
+
+/* The Agenda/Recently-touched block contains <table>s. Minimal wraps any
+   table-containing block in `.markdown-preview-sizer > div:has(table)` and sizes
+   THAT wrapper to the readable-table width (--container-table-width, = --max-width
+   under cssclass `max`), centering it with an `!important` margin-inline. The
+   table-less status bar and board are never matched by that selector, so they fill
+   the sizer's content box — which is why the Agenda panel looked indented/centered
+   relative to them. Force the wrapper to fill the sizer like the others; the
+   comfortable side padding comes from the sizer itself, so margin-inline:0 still
+   lines up with the status bar/board. High specificity + !important is needed to
+   beat Minimal's own `!important` centering margin. (Gated on is-readable-line-width
+   because that is exactly when Minimal applies the cap.)
+
+   The values below are exactly Minimal's GENERIC block-wrapper geometry
+   (`theme.css` ~L1924: `.is-readable-line-width .markdown-preview-sizer > div`),
+   so the table block lines up pixel-for-pixel with the table-less status bar and
+   board — same width, same centering, same comfortable side padding — instead of
+   Minimal's narrower table-specific width. */
+.markdown-preview-view.props-collapsed.is-readable-line-width .markdown-preview-sizer > div:has(table) {
+  width: var(--line-width) !important;
+  max-width: var(--max-width) !important;
+  margin-inline: var(--content-margin) !important;
+  /* Minimal's table rule (L2238) also adds `padding-inline-start:
+     var(--table-drag-padding)` (~16px), which widens the wrapper and nudges the
+     centered box slightly left of the table-less blocks. Zero it to align exactly. */
+  padding-inline: 0 !important;
+}
+/* Let the two side-by-side tables shrink on narrow windows instead of forcing
+   their min-width (Minimal's default ~readable-line) and overflowing the column. */
+.props-collapsed table.dataview {
+  --table-min-width: 0 !important;
+}
+

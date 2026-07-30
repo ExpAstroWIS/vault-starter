@@ -1,0 +1,23 @@
+# member-personal files (written by /setup — never committed to the template)
+vault.config.yaml
+scripts/config.local
+.claude/settings.local.json
+.claude/setup-state.json
+.claude/memory/
+.mcp.json
+
+# paper PDFs (Obsidian resolves embeds by filename; too big for git)
+/papers/
+
+# Obsidian volatile UI state
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/**/*.bak
+
+# Python
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# KB index artifacts (regenerable)
+scripts/kb_pkg/index/
