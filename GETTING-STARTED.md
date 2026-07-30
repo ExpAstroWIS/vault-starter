@@ -36,8 +36,8 @@ library view. `/newpaper` needs the machinery layer —
 [docs/SETUP-ADVANCED.md](docs/SETUP-ADVANCED.md) (or ask Claude to run it —
 see [Talking to Claude](#talking-to-claude-in-the-vault)).
 
-**Reading PDFs — the pdf++ plugin.** The paper note embeds its PDF
-(`![[….pdf]]`) — click it and the PDF opens inside Obsidian. While reading,
+**Reading PDFs — the pdf++ plugin.** The paper note links to its PDF
+(`[[….pdf|The paper]]`) — click the link and the PDF opens inside Obsidian. While reading,
 select a passage: pdf++'s popup (or right-click) offers **copy link to
 selection** — paste that into the paper note (or a journal note) and you get a
 highlighted quote that links straight back to that spot in the PDF; clicking
