@@ -71,13 +71,42 @@ browser bookmark you'll never reopen.
 1. Install it from [obsidian.md/clipper](https://obsidian.md/clipper) — Chrome,
    Firefox, Safari, and Edge are all supported.
 2. In the extension's settings, point it at **this vault**.
-3. Set the save location to `obsidian/`, and add the tag `Inbox` to its default
-   template.
+3. Add the two capture templates below (extension settings → **Templates** →
+   **New template**). For each: set the note location to `obsidian/`, add the
+   frontmatter fields under **Properties** (using the `{{variable}}` values
+   shown), and put the last line in the **Note content** box.
 
-Step 3 is what makes it fit the rest of the vault: a clipped page arrives tagged
+**Inbox clip** — your default for anything: the page's content arrives tagged
 `Inbox`, so it shows up in the **Inbox** column of Home's board exactly like a
-**➕ Inbox** capture, waiting to be triaged into a project, a paper, or a note of
-its own. Set it up once per browser you actually clip from.
+**➕ Inbox** capture, waiting to be triaged.
+
+```markdown
+---
+title: "{{title}}"
+tags:
+  - Inbox
+created: "{{date}}"
+source: "{{url}}"
+---
+{{content}}
+```
+
+**Paper clip** — for a paper you land on (arXiv, ADS, a journal page): just the
+link, tagged `digest`. On the next 🧹 maintenance run, Claude routes `digest`
+notes to `/newpaper`, which imports the paper properly (PDF + notes + BibTeX) —
+so clip and move on.
+
+```markdown
+---
+title: "{{title}}"
+tags:
+  - digest
+created: "{{date}}"
+---
+{{url}}
+```
+
+Set it up once per browser you actually clip from.
 
 ## The weekly-review habit
 
