@@ -33,7 +33,18 @@ It fetches the metadata and PDF, writes both notes with tags and links, and
 files the PDF in `papers/` (PDFs stay on your machine — they're never
 committed to git). The `Papers` Base (open `obsidian/Papers.base`) is your
 library view. `/newpaper` needs the machinery layer —
-[docs/SETUP-ADVANCED.md](docs/SETUP-ADVANCED.md).
+[docs/SETUP-ADVANCED.md](docs/SETUP-ADVANCED.md) (or ask Claude to run it —
+see [Talking to Claude](#talking-to-claude-in-the-vault)).
+
+**Reading PDFs — the pdf++ plugin.** The paper note embeds its PDF
+(`![[….pdf]]`) — click it and the PDF opens inside Obsidian. While reading,
+select a passage: pdf++'s popup (or right-click) offers **copy link to
+selection** — paste that into the paper note (or a journal note) and you get a
+highlighted quote that links straight back to that spot in the PDF; clicking
+it later reopens the paper at the right page with the selection marked. Your
+highlights live in your *notes*, not in the PDF file, so the PDF stays
+pristine and everything is searchable. Backlinks on the PDF's page list every
+note that ever quoted it.
 
 ## Projects and tasks
 
@@ -128,7 +139,16 @@ skills they map to:
 | "Turn my 'conference todo' note into a project" | `/note2project` |
 | "What changed in my vault this week?" | `/weekly-review` |
 
-## The commit-your-vault habit
+That includes the **advanced setup** itself: instead of following
+[docs/SETUP-ADVANCED.md](docs/SETUP-ADVANCED.md) by hand, run `claude` in the
+vault folder and say:
+
+> Set up the machinery layer for me — follow docs/SETUP-ADVANCED.md.
+
+Claude walks the doc top to bottom — conda environments, the ADS token, the
+search index — running each command and asking for your approval as it goes
+(you'll need to paste in your ADS token when asked, and you can stop after any
+section and pick it up again later).
 
 Your clone is **your own git repository** — committing is how your notes get
 versioned. Commit regularly; the easiest way is to ask Claude:
