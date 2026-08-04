@@ -93,3 +93,7 @@ and an ADS key) described in [docs/SETUP-ADVANCED.md](docs/SETUP-ADVANCED.md).
 Read [GETTING-STARTED.md](GETTING-STARTED.md) — the daily workflow: journal
 notes, importing papers, projects and tasks, clipping pages from the web, and
 talking to Claude in the vault.
+
+## License
+
+[MIT](LICENSE) — use it, adapt it, share it.
