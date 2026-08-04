@@ -1,10 +1,10 @@
 # Research vault starter
 
 This is an [Obsidian](https://obsidian.md) research notebook pre-wired for
-[Claude Code](https://claude.com/claude-code), from our research group. You get
-a ready-made structure for journals, papers, projects, and tasks — plus a set
-of Claude skills that import papers, survey the literature, and answer
-questions from your own notes.
+[Claude Code](https://claude.com/claude-code), built by astronomers for
+day-to-day research work. You get a ready-made structure for journals, papers,
+projects, and tasks — plus a set of Claude skills that import papers, survey
+the literature, and answer questions from your own notes.
 
 Setup takes about 15 minutes. No programming knowledge needed.
 
@@ -33,9 +33,7 @@ Claude Code there), run:
 git clone https://github.com/ExpAstroWIS/vault-starter.git my-vault
 ```
 
-The repository is private to the group: you need a GitHub account with access
-to the **ExpAstroWIS** organization (ask the maintainer for an invite), and
-git will prompt you to sign in to GitHub on the first clone.
+The repository is public — no GitHub account or sign-in is needed to clone it.
 
 This creates a `my-vault` folder — rename it to whatever you like, but do it
 **now, not later**: parts of the advanced setup record the folder's location,

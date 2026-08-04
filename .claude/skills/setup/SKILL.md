@@ -46,7 +46,7 @@ Ask **one question at a time**; wait for each answer before the next.
 9. **Launcher** — "When you click a Home button, should it open Claude Code in
    the Claude desktop app or a terminal?" The buttons on `obsidian/Home.md`
    (🧹 maintenance, 📋 weekly review, ❓ Ask) open a Claude Code session on this
-   vault with the prompt already filled in — the member just presses Enter.
+   vault with the prompt already filled in — the user just presses Enter.
    **The default is the desktop app**; offer that if they have no preference.
    It needs the Claude desktop app installed to register the `claude://` scheme;
    if it isn't installed the button falls back to opening a terminal by itself,
@@ -71,7 +71,7 @@ and inline `[a, b]` lists — no nesting, no block lists.
 - If the user skipped ORCID or email, **omit that line entirely** (don't write
   an empty value).
 - `launcher:` takes exactly `desktop` or `terminal` (unquoted is fine). Write it
-  even when the member picked the default, so the file records the choice —
+  even when the user picked the default, so the file records the choice —
   `obsidian/Home.md` treats a missing key, and any other value, as `desktop`.
 
 **Derive `topic_queries`** from the research areas: one simple ADS-style query
