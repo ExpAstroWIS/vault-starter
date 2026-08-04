@@ -1,8 +1,8 @@
 # Research vault starter
 
 This is an [Obsidian](https://obsidian.md) research notebook pre-wired for
-[Claude Code](https://claude.com/claude-code), built by astronomers for
-day-to-day research work. You get a ready-made structure for journals, papers,
+[Claude Code](https://claude.com/claude-code), built for day-to-day research
+work in astrophysics. You get a ready-made structure for journals, papers,
 projects, and tasks — plus a set of Claude skills that import papers, survey
 the literature, and answer questions from your own notes.
 
