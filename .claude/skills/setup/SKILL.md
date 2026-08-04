@@ -190,9 +190,12 @@ their empty states, which is correct for a fresh vault.
 
 ## Step 7 — Environment check
 
-Confirm `.obsidian/plugins/` exists (it ships with the vault; if it's missing,
-something went wrong with the clone — say so). Then tell the user where they
-stand:
+Check whether the community plugins are installed: for each id in
+`.obsidian/community-plugins.json`, `.obsidian/plugins/<id>/main.js` should
+exist. The plugin code is *not* bundled with the repository — if any are
+missing, point the user at GETTING-STARTED.md ("Install the community
+plugins") and mention that Home's board and stats stay blank until **Dataview**
+is installed. Then tell the user where they stand:
 
 - **Work right now, no extra setup:** `weekly-review`, `note2project`,
   `digest`, `notebook-maintenance`, `deadlines`.

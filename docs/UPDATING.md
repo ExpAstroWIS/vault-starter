@@ -28,6 +28,19 @@ personalization live only in *your* copy.
 
 That's it, most of the time.
 
+## One-time note: the August 2026 plugin unbundling
+
+Early copies of the template shipped the community plugins' code inside the
+repository; the template now ships only their settings (see GETTING-STARTED
+→ *Install the community plugins*). If your clone predates this, the pull
+that brings this change in will **delete the plugin code from your vault**
+(files like `.obsidian/plugins/dataview/main.js`), and Obsidian will report
+the plugins as failed to load — nothing is wrong. Reinstall each plugin once
+from **Settings → Community plugins → Browse** (your settings are kept), and
+commit. If the pull instead stops with a *modified/deleted* conflict on one of
+those files, resolve it by keeping the deletion (`git rm <file>`), then
+reinstall as above.
+
 ## If you get a merge conflict
 
 A conflict means you and the template both edited the same file — typically

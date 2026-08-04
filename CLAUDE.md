@@ -59,8 +59,10 @@ scripts and skills read it. Re-run `/setup` to change answers.
 - `.obsidian/` — vault config and plugins. Active community plugins: `pdf-plus`,
   `dataview`, `obsidian-tasks-plugin`, `obsidian-minimal-settings`,
   `obsidian42-strange-new-worlds`, `obsidian-emoji-toolbar`, `omnisearch`.
-  Core **Bases** and **Daily notes** are enabled (daily notes go to
-  `obsidian/journal/`).
+  The template ships only their settings (`data.json`) and the enabled list —
+  the plugin code (and the Minimal theme) is installed by the user from
+  Obsidian's community browser (GETTING-STARTED.md). Core **Bases** and
+  **Daily notes** are enabled (daily notes go to `obsidian/journal/`).
 
 ## Conventions
 

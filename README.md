@@ -49,9 +49,14 @@ that route.
 ## 4. Open it in Obsidian
 
 In Obsidian, choose **Open folder as vault** and pick the folder you just
-cloned. When Obsidian asks about the community plugins that ship with the
-vault, choose **Trust author and enable plugins** — they power the task
-tracking, search, and paper views.
+cloned. If Obsidian asks whether to trust the vault's author, choose **Trust
+author and enable plugins**.
+
+The vault relies on a handful of free community plugins — they power the task
+tracking, search, and paper views. Their *settings* ship with the vault, but
+the plugins themselves are installed from Obsidian's built-in browser, a
+one-time five-minute step: follow
+[GETTING-STARTED.md → Install the community plugins](GETTING-STARTED.md#install-the-community-plugins).
 
 Then open `obsidian/Home.md` — the vault's dashboard — and pin it: right-click
 its tab and choose **Pin**, so it stays put as you click around.

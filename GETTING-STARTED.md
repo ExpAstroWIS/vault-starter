@@ -4,6 +4,33 @@ You've run `/setup` (if not: start a Claude Code session in the vault folder —
 the Claude desktop app, or `claude` in a terminal — and type `/setup`). This
 page is about the *workflow* — the handful of habits the vault is built around.
 
+## Install the community plugins
+
+The vault's board, paper views, and search are powered by free community
+plugins. The repository ships their *settings*, not their *code* — you install
+each plugin from Obsidian's built-in browser, once:
+
+1. Open **Settings → Community plugins**. If Obsidian is in *Restricted mode*,
+   click **Turn on community plugins**.
+2. Click **Browse**, then search for each of these by name and click
+   **Install**, then **Enable** (settings are pre-configured — no setup needed
+   after installing):
+   - **Dataview** — runs Home's board, agenda, and reading queue
+   - **PDF++** — read and annotate paper PDFs inside Obsidian
+   - **Tasks** — task tracking with due dates
+   - **Minimal Theme Settings** — companion to the Minimal theme (next step)
+   - **Strange New Worlds** — shows where notes reference each other
+   - **Omnisearch** — better full-text search
+   - **Emoji Toolbar** — quick emoji picker
+3. Install the theme too: **Settings → Appearance → Themes → Manage**, search
+   for **Minimal**, click **Install and use** — the dashboard's look is tuned
+   for it.
+4. Reload the vault (reopen it, or run *Reload app without saving* from the
+   command palette) so everything picks up.
+
+Until Dataview is installed, Home's board and stats render as empty code
+blocks — that's the giveaway that this step is still pending.
+
 ## Pin Home
 
 Open `obsidian/Home.md`, then right-click its tab and choose **Pin**. A pinned

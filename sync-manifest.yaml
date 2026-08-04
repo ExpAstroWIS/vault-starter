@@ -24,16 +24,22 @@ copy:
   - .obsidian/page-preview.json
   - .obsidian/templates.json
   - .obsidian/types.json
-  - .obsidian/plugins
+  # Community plugins are NOT bundled — members install them from Obsidian's
+  # community browser (GETTING-STARTED.md "Install the community plugins"), and
+  # the Minimal theme from the theme browser. Only the curated settings
+  # (data.json) ship, plus the template-owned enabled list
+  # (.obsidian/community-plugins.json). emoji-toolbar and strange-new-worlds
+  # have no settings file.
+  - .obsidian/plugins/dataview/data.json
+  - .obsidian/plugins/obsidian-minimal-settings/data.json
+  - .obsidian/plugins/obsidian-tasks-plugin/data.json
+  - .obsidian/plugins/omnisearch/data.json
+  - .obsidian/plugins/pdf-plus/data.json
   - .obsidian/snippets
-  - .obsidian/themes
 
 strip:
   - .claude/skills/setup            # template-owned (authored here, not synced)
   - .obsidian/community-plugins.json  # template-owned curated list (with .obsidian/daily-notes.json)
-  - .obsidian/plugins/calendar        # not shipped: core Daily notes covers the journal flow
-  - .obsidian/plugins/obsidian-kanban # not shipped: unused in the starter
-  - .obsidian/plugins/extended-graph  # not shipped: unused in the starter
   - .claude/sync
   - scripts/config.local
   - scripts/kb-related.service      # systemd unit is machine-specific; SETUP-ADVANCED shows one
