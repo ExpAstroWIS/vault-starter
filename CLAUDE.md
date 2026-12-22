@@ -105,6 +105,17 @@ scripts and skills read it. Re-run `/setup` to change answers.
   layout section). Checklist lines *inside* a note body use
   `obsidian-tasks-plugin` syntax (`- [ ] … 📅 2026-02-10`) and stay where they
   are — they're the sub-steps of a task or journal entry, not board items.
+- **Flag AI-driven citizen-science papers.** A paper that is all three of: not
+  peer reviewed; by authors with no research affiliation; and AI-driven by its
+  own account (it states that AI systems did the analysis, wrote the code or
+  drafted the manuscript) carries the tag `AICitizenScience` and opens with a
+  `> [!warning] AI-driven citizen science, not peer reviewed` callout. Links to
+  it from other notes carry the flag "(AI-driven citizen science, not peer
+  reviewed)". Whenever such a paper is used (answers, digests, summaries,
+  exports), use it with caution: prefer another source for the same claim, and
+  say where it is cited that it is AI-driven citizen science and not peer
+  reviewed. A professional paper that acknowledges AI assistance, or an ordinary
+  preprint by researchers, does not count.
 - This vault is under git, local-only. Commit notes in logical chunks — Claude
   can do this for you.
 
