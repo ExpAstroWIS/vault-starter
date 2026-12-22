@@ -54,8 +54,11 @@ scripts and skills read it. Re-run `/setup` to change answers.
 - `images/` — embedded images.
 - `scripts/` — Python helpers the skills call (paper import, arXiv digests,
   maintenance sweeps, note enrichment, exports, the semantic KB index).
-- `.claude/` — Claude tooling: `skills/` (newpaper, arxiv-digest, ask, digest,
-  export, notebook-maintenance, weekly-review, …) and `settings.json`.
+- `.claude/` — Claude tooling: `skills/` (setup, newpaper, arxiv-digest,
+  citations, ask, digest, export, podcast, whats-new, weekly-review,
+  note2project, notebook-maintenance, deadlines) and `settings.json`.
+- `exports/`, `audio/` — rendered exports and synthesized podcast episodes,
+  created on first use. **Git-ignored.**
 - `.obsidian/` — vault config and plugins. Active community plugins: `pdf-plus`,
   `dataview`, `obsidian-tasks-plugin`, `obsidian-minimal-settings`,
   `obsidian42-strange-new-worlds`, `obsidian-emoji-toolbar`, `omnisearch`.
