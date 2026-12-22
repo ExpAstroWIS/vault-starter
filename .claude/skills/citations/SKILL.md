@@ -1,6 +1,6 @@
 ---
 name: citations
-description: Check for new ADS citations to the user's papers since the last check, and log them in the running "Citations to my papers" note. Use when the user asks "who cited me/my papers", "any new citations", or wants a citations check.
+description: Check for new SciX citations to the user's papers since the last check, and log them in the running "Citations to my papers" note. Use when the user asks "who cited me/my papers", "any new citations", or wants a citations check.
 ---
 
 # Citations watcher
@@ -37,15 +37,15 @@ Manual launch only — nothing here runs automatically.
    python -m digest_pkg.citations --since <last_checked_or_90_days_ago>
    ```
 
-   This queries ADS in three steps (ORCID -> the user's bibcodes; citations
+   This queries SciX in three steps (ORCID -> the user's bibcodes; citations
    query restricted to the date window; per-citer reference-list intersection
    for attribution) and prints a JSON list of citing papers, each with
    `bibcode, title, authors, pubdate, cites` (`cites` = which of the user's
    bibcodes it cites). The ORCID is read from the `orcid:` key in
    `vault.config.yaml` at the vault root (override with `--orcid`); if neither
    is set the CLI errors out — report that and stop.
-   Only bibcodes/ORCID and query strings are sent to ADS — never
-   vault contents. If the CLI errors (e.g. missing ADS token), report the
+   Only bibcodes/ORCID and query strings are sent to SciX — never
+   vault contents. If the CLI errors (e.g. missing SciX token), report the
    error and stop; don't touch the note.
 
 3. **Resolve attribution to wikilinks.** For each citing paper, and for each
@@ -79,7 +79,7 @@ Manual launch only — nothing here runs automatically.
    ```markdown
    ## YYYY-MM-DD
 
-   - **[Citing Paper Title](https://ui.adsabs.harvard.edu/abs/<bibcode>)** —
+   - **[Citing Paper Title](https://scixplorer.org/abs/<bibcode>)** —
      Author One, Author Two, et al. (pubdate). Cites: [[Their Paper Note]],
      <plain-bibcode-if-no-note>.
    ```

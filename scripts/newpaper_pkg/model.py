@@ -20,7 +20,7 @@ class PaperMeta:
     def ads_url(self) -> str | None:
         if not self.bibcode:
             return None
-        return f"https://ui.adsabs.harvard.edu/abs/{self.bibcode}/abstract"
+        return f"https://scixplorer.org/abs/{self.bibcode}/abstract"
 
     @property
     def publisher_url(self) -> str | None:

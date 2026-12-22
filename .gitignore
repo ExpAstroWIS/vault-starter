@@ -21,3 +21,7 @@ __pycache__/
 
 # KB index artifacts (regenerable)
 scripts/kb_pkg/index/
+
+# rendered exports and synthesized audio (regenerable, can be large)
+/exports/
+/audio/

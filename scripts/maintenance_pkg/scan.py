@@ -62,7 +62,7 @@ def changed_since(last_run: str | None) -> list[Path]:
     return sorted(result)
 
 
-_URLISH = re.compile(r'\S*(?:arxiv\.org|adsabs\.harvard\.edu|doi\.org|arXiv:|10\.\d{4})\S*',
+_URLISH = re.compile(r'\S*(?:arxiv\.org|adsabs\.harvard\.edu|scixplorer\.org|doi\.org|arXiv:|10\.\d{4})\S*',
                      re.IGNORECASE)
 
 

@@ -65,6 +65,8 @@ OVERRIDES = {
     "IKPeg": "IK Peg",                     # existing note
     "Mdwarf": "M dwarf",
     "CV": "Cataclysmic variable",
+    "LMXB": "Low-mass X-ray binary",       # existing note
+    "ECSN": "Electron-capture supernova",  # existing note
     "GW": "Gravitational waves",           # existing note
     "AGB": "Asymptotic giant branch",
     "100pc": "100 pc sample",
@@ -75,6 +77,7 @@ OVERRIDES = {
     "COS": "Cosmic Origins Spectrograph",
     "K2": "K2 mission",
     "DR3": "Gaia DR3",
+    "DR4": "Gaia DR4",                     # existing note
     "NSS": "Gaia non-single stars",
     "CSM": "Circumstellar medium",
     "IMF": "Initial mass function",
@@ -100,6 +103,16 @@ OVERRIDES = {
     "VolumeLimited": "Volume-limited sample",
     "Magnetic": "Magnetic fields",
     "Irradiated": "Irradiated companion",
+    # FRB / compact-object-channel vocabulary (added 2026-09-14)
+    "FRB": "Fast radio burst",
+    "AIC": "Accretion-induced collapse",
+    "GlobularClusters": "Globular cluster",
+    "MillisecondPulsar": "Millisecond pulsar",   # added 2026-11-26
+    # NOTE: the bare "Triples" tag intentionally keeps resolving to the user's
+    # own [[Triples]] research note (existing-note rule), not to this concept.
+    "TripleSystems": "Triple systems",
+    "DTD": "Delay-time distribution",
+    "DelayTimeDistribution": "Delay-time distribution",
 }
 
 # tags that are structural (never concepts)

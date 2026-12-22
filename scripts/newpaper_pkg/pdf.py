@@ -24,7 +24,7 @@ import requests
 from . import naming
 from .model import PaperMeta
 
-_GATEWAY = "https://ui.adsabs.harvard.edu/link_gateway"
+_GATEWAY = "https://scixplorer.org/link_gateway"
 _UA = {"User-Agent": "Mozilla/5.0 (newpaper vault tool)"}
 
 

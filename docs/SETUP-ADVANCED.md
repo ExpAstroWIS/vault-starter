@@ -1,11 +1,12 @@
 # Advanced setup — the machinery layer
 
-The baseline skills work with nothing but Obsidian and Claude Code. Five
+The baseline skills work with nothing but Obsidian and Claude Code. Six
 skills need more: `/newpaper`, `/arxiv-digest`, `/citations`, and `/export`
-run Python scripts, and `/ask` needs a local semantic index. This page sets
+run Python scripts, `/ask` needs a local semantic index, and `/podcast`
+needs a local speech synthesizer. This page sets
 all of that up. Do the sections in order; stop whenever you have what you
-need (the ADS-dependent skills work after section 4; `/ask` needs section 5;
-`/export` extras are section 6).
+need (the SciX-dependent skills work after section 4; `/ask` needs section 5;
+`/export` extras are section 6; `/podcast` is section 7).
 
 One tip up front: the skills call `python` directly, so launch `claude` from
 a shell where the `astro` environment is active (`conda activate astro`; on
@@ -29,12 +30,12 @@ From any terminal with conda available:
 
 ```bash
 conda create -n astro python=3.12
-conda run -n astro python -m pip install requests pyyaml pymupdf pytest
+conda run -n astro python -m pip install requests pyyaml pymupdf
 ```
 
 (That package list is what the vault's scripts import: `requests` for
-ADS/arXiv calls, `pyyaml` for config and frontmatter, `pymupdf` for PDF
-annotation checks, `pytest` for the test suite.)
+ADS/arXiv calls, `pyyaml` for config and frontmatter, and `pymupdf` for PDF
+annotation checks.)
 
 Then the second, heavier environment used only by the knowledge-base index:
 
@@ -46,12 +47,14 @@ conda run -n kb python -m pip install -r scripts/kb_pkg/requirements.txt
 Run the `pip install -r` line from the vault folder (so the
 `scripts/kb_pkg/requirements.txt` path resolves).
 
-## 3. ADS API token
+## 3. SciX (ADS) API token
 
-`/newpaper`, `/arxiv-digest`, and `/citations` talk to the NASA ADS API.
+`/newpaper`, `/arxiv-digest`, and `/citations` talk to the API of SciX, the
+successor of NASA ADS. An existing ADS account and token keep working.
 
-1. Create a free account at [ui.adsabs.harvard.edu](https://ui.adsabs.harvard.edu),
-   then go to **Settings → API Token** and generate one.
+1. Create a free account at [scixplorer.org](https://scixplorer.org), then
+   open [Settings → API Token](https://scixplorer.org/user/settings/token)
+   and generate one.
 2. In the vault folder, copy the config template:
    - Linux / macOS: `cp scripts/config.local.example scripts/config.local`
    - Windows: `copy scripts\config.local.example scripts\config.local`
@@ -193,3 +196,25 @@ install only what you'll use:
   Windows: [MiKTeX](https://miktex.org/download).
 - **Marp CLI** (Marp slide decks) — any OS with Node.js:
   `npm install -g @marp-team/marp-cli`.
+- **Chrome or Chromium** (PDF, the default document format) —
+  `/export` renders the document to HTML with pandoc and prints it to PDF
+  with a headless browser; it looks for `google-chrome`, `chromium`, or
+  `chromium-browser` on your PATH. The HTML page needs only pandoc.
+
+## 7. Speech synthesis (for `/podcast`)
+
+`/podcast` writes a two-host script from your notes and reads it aloud with
+Piper (`piper-tts`), a text-to-speech engine
+that runs entirely on your machine — no note content is sent anywhere. It
+needs `ffmpeg` on your PATH (Linux: `sudo apt install ffmpeg`; macOS:
+`brew install ffmpeg`; Windows: `winget install ffmpeg`) and two voices:
+
+```bash
+pip install piper-tts
+mkdir -p ~/.local/share/piper/voices && cd ~/.local/share/piper/voices
+python -m piper.download_voices en_US-lessac-medium en_US-ryan-high
+```
+
+Install `piper-tts` into the Python environment you launch `claude` from, so
+that the `piper` command is on your PATH. Episodes land in `exports/` and a
+copy of each MP3 in `audio/`; both folders are git-ignored.

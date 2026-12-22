@@ -1,11 +1,11 @@
 ---
 name: arxiv-digest
-description: Survey recent arXiv/ADS literature in the user's research areas, filter out papers already in the vault, rank by relevance to active projects, and write a dated digest note with a tick-to-import checklist. Use when the user asks for an arXiv digest, "what's new in the literature", or to check recent papers.
+description: Survey recent arXiv/SciX (formerly ADS) literature in the user's research areas, filter out papers already in the vault, rank by relevance to active projects, and write a dated digest note with a tick-to-import checklist. Use when the user asks for an arXiv digest, "what's new in the literature", or to check recent papers.
 ---
 
 # arXiv digest
 
-Manual-launch literature watch. Fetches recent papers via ADS (mechanical,
+Manual-launch literature watch. Fetches recent papers via SciX (mechanical,
 `digest_pkg`), then applies judgment to rank and explain relevance, and writes
 a dated digest note whose checkboxes double as an import queue: tick one and
 re-run this skill (or ask Claude to import it) to pull that paper into the
@@ -38,7 +38,7 @@ Run, from `scripts/`:
 python -m digest_pkg.fetch --days <N>
 ```
 
-This queries ADS once per standing topic. The queries come from the
+This queries SciX once per standing topic. The queries come from the
 `topic_queries` list in `vault.config.yaml` at the vault root when that key is
 set (written by `/setup` in starter vaults), else from the built-in
 `digest_pkg.fetch.TOPIC_QUERIES` — a hand-tuned query list; keep whichever is
@@ -48,7 +48,7 @@ a JSON array to stdout:
 `bibcode`, `arxiv_id`, `title`, `authors` (first 3 + `author_count`),
 `abstract`, `pubdate`, `matched_topics`.
 
-**Network/auth failure**: if the command errors (missing ADS token, ADS
+**Network/auth failure**: if the command errors (missing SciX token, SciX
 unreachable, HTTP error), report the exact error to the user and stop — no
 retries beyond the one the CLI already makes internally.
 
@@ -101,7 +101,7 @@ Body:
 Tick a box and run `/arxiv-digest` again (or ask Claude to import it) to add
 that paper to the vault via `newpaper`.
 
-- [ ] **[<Title>](https://ui.adsabs.harvard.edu/abs/<bibcode>)** — <First-author-surname> et al. (<year>)
+- [ ] **[<Title>](https://scixplorer.org/abs/<bibcode>)** — <First-author-surname> et al. (<year>)
     <one-sentence relevance, wikilinking the related [[Project]]/[[Concept]] notes>
     arXiv:<arxiv_id>
 
@@ -115,7 +115,7 @@ that paper to the vault via `newpaper`.
   (name the project/concept it connects to), and wikilink every project or
   concept note it mentions per the vault's linking conventions (readable
   concept titles; links to not-yet-created concept notes are fine).
-- Use the ADS abstract link (`bibcode`) when available; if a candidate is
+- Use the SciX abstract link (`bibcode`) when available; if a candidate is
   arXiv-only (no bibcode yet), link `https://arxiv.org/abs/<arxiv_id>`
   instead and still print the plain `arXiv:<id>` identifier line.
 - Preserve Hebrew/RTL text verbatim if any candidate title or note content
@@ -127,6 +127,15 @@ Tell the user: how many papers were imported in the pass-first step, the
 lookback window used, how many candidates were fetched vs. kept vs. dropped,
 and the digest note's path.
 
+Also report **which topic queries returned nothing**: compare the
+`matched_topics` of the fetched candidates with the topic list in use. A topic
+with no hits may be a query that is too narrow, not a quiet field: say so, and
+suggest loosening it (see
+[../ask/literature-search.md](../ask/literature-search.md) for query
+technique). Note that `digest_pkg.fetch` drops papers already in the vault
+before printing, so a topic can also be empty because everything was already
+imported.
+
 ## Non-goals / rules
 
 - **Read-only except the digest note itself** (and any papers imported in
@@ -135,5 +144,5 @@ and the digest note's path.
 - **No PDF fetching at digest time** — that happens on import via `newpaper`.
 - **Privacy**: only the standing topic query strings (`topic_queries` in
   `vault.config.yaml`, or the built-ins in `digest_pkg.fetch`) are sent to
-  ADS. Never send note contents, titles beyond what's needed for the ADS
-  query, or any other vault material to ADS or any third-party service.
+  SciX. Never send note contents, titles beyond what's needed for the SciX
+  query, or any other vault material to SciX or any third-party service.

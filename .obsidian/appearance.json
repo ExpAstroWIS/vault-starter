@@ -4,5 +4,6 @@
     "dashboard",
     "eisenhower",
     "_projectify_board"
-  ]
+  ],
+  "showRibbon": true
 }

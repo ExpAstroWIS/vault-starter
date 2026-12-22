@@ -8,7 +8,9 @@
 import re
 from pathlib import Path
 
-_BIBCODE_RE = re.compile(r"adsurl\s*=\s*\{https://ui\.adsabs\.harvard\.edu/abs/([^/}]+)")
+_BIBCODE_RE = re.compile(
+    r"adsurl\s*=\s*\{https://(?:ui\.adsabs\.harvard\.edu|scixplorer\.org)/abs/([^/}]+)"
+)
 _EPRINT_RE = re.compile(r"eprint\s*=\s*\{([^}]+)\}")
 
 

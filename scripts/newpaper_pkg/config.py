@@ -28,6 +28,6 @@ def ads_token() -> str:
             if line.startswith("ADS_DEV_KEY"):
                 return line.split("=", 1)[1].strip().strip('"').strip("'")
     raise RuntimeError(
-        "No ADS token. Set ADS_DEV_KEY env var or add it to scripts/config.local "
-        "(get a token at https://ui.adsabs.harvard.edu/user/settings/token)."
+        "No SciX/ADS token. Set ADS_DEV_KEY env var or add it to scripts/config.local "
+        "(get a token at https://scixplorer.org/user/settings/token)."
     )

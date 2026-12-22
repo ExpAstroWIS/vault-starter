@@ -52,6 +52,17 @@ strip:
   # route in notebook-maintenance carries its own instructions), so it is dropped
   # rather than replaced by a genericized copy.
   - scripts/enrich_pkg/AGENT_PROMPT.md
+  # The maintainer's own research analysis scripts and workshop tutorial: not
+  # tooling, never shipped.
+  - scripts/analysis
+  - scripts/tutorials
+  # The test suite is maintainer tooling (no skill runs it) and its fixtures
+  # carry real papers' author names. Run it vault-side, not here.
+  - scripts/tests
+  - scripts/pytest.ini
+  # The maintainer's personal slide and document theme. The html/pdf export
+  # route falls back to pandoc's default styling without it.
+  - scripts/export_pkg/templates/deck-theme
 
 flag:
   - .claude/skills/deadlines/SKILL.md    # references specific proposal cycles — review each sync

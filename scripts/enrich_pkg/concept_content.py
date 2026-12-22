@@ -454,4 +454,52 @@ CONTENT = {
  "Markov-chain Monte-Carlo sampling — the standard method for Bayesian parameter "
  "estimation and uncertainties when fitting [[Light curves]], "
  "[[Radial velocity|RV curves]] and [[Atmospheric models|atmospheres]].",
+
+# FRB / compact-object-channel concepts (added 2026-09-14, Claude Fable 5)
+"Fast radio burst":
+ "A millisecond-duration, highly dispersed extragalactic radio transient. Some "
+ "repeat (e.g. FRB 121102); magnetars are the leading engine, and proposed "
+ "formation channels include [[Double white dwarf]] mergers and "
+ "[[Accretion-induced collapse]] — making the FRB rate a potential probe of "
+ "[[Merger rate|WD-merger]]-born neutron stars. Dynamical formation in "
+ "[[Globular cluster|globular clusters]] is invoked for sources in old stellar "
+ "populations.",
+
+"Accretion-induced collapse":
+ "The collapse of an O-Ne [[White dwarf]] driven over the Chandrasekhar mass — by "
+ "[[Accretion]] or a [[Double white dwarf]] merger — into a neutron star rather "
+ "than a [[Type Ia Supernovae|SN Ia]] explosion. AIC offers a channel for forming "
+ "millisecond pulsars and magnetars (and possibly [[Fast radio burst]] sources) "
+ "without a core-collapse supernova, with weak natal kicks and low ejecta mass.",
+
+"Globular cluster":
+ "An old, dense, gravitationally bound star cluster. High stellar densities drive "
+ "dynamical encounters that overproduce compact binaries — [[Cataclysmic "
+ "variable|cataclysmic variables]], millisecond pulsars, [[Double white "
+ "dwarf|double white dwarfs]] — relative to the field, making globular clusters "
+ "laboratories for [[Binary evolution]] and dynamically induced "
+ "[[Merger rate|mergers]].",
+
+# added 2026-11-26, Claude Fable 5.2
+"Millisecond pulsar":
+ "A rotation-powered neutron star spinning with a period of a few to a few tens "
+ "of milliseconds, with a weak magnetic field and a spin-down age of gigayears. "
+ "In the standard picture it is an old neutron star recycled by [[Accretion]] "
+ "from a companion in a low-mass X-ray binary, leaving a helium or CO "
+ "[[White dwarf]] on a nearly circular orbit. Millisecond pulsars are "
+ "overabundant in [[Globular cluster|globular clusters]]; "
+ "[[Accretion-induced collapse]] is a proposed alternative birth channel.",
+
+"Triple systems":
+ "Hierarchical systems of three stars, where an outer tertiary orbits an inner "
+ "binary. Secular effects (e.g. Kozai–Lidov eccentricity oscillations) can shrink "
+ "the inner orbit, accelerating [[Common envelope]] evolution and "
+ "[[Double white dwarf]] mergers. See the project note [[Triples]].",
+
+"Delay-time distribution":
+ "The distribution of times between a burst of [[Star formation]] and an event of "
+ "interest — classically [[Type Ia Supernovae|SN Ia]] explosions or "
+ "[[Double white dwarf]] mergers, where gravitational-wave inspiral yields the "
+ "characteristic t⁻¹ form. The DTD connects observed event rates to progenitor "
+ "channels and [[Merger rate|merger rates]].",
 }

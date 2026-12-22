@@ -1,12 +1,12 @@
 # scripts/newpaper_pkg/ads.py
-"""NASA ADS API: search metadata + bibtex export -> PaperMeta."""
+"""SciX (formerly NASA ADS) API: search metadata + bibtex export -> PaperMeta."""
 import requests
 
 from . import config
 from .model import PaperMeta
 
-_SEARCH = "https://api.adsabs.harvard.edu/v1/search/query"
-_EXPORT = "https://api.adsabs.harvard.edu/v1/export/bibtex"
+_SEARCH = "https://api.scixplorer.org/v1/search/query"
+_EXPORT = "https://api.scixplorer.org/v1/export/bibtex"
 _FL = "bibcode,title,author,year,abstract,doi,esources"
 
 

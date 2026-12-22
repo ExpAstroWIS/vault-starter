@@ -17,7 +17,7 @@ _TMP_BIBCODE = re.compile(r"^\d{4}[\w&.]+\.tmp[.\d]+[A-Za-z]$")
 _JOURNAL_ARXIV = re.compile(r"journal\s*=\s*\{arXiv e-prints\}")
 _WIKILINK = re.compile(r"!?\[\[([^\]]+?)\]\]")
 _LETTER_SUFFIX = re.compile(r"\((\d{4})[a-z]\)$")
-_SEARCH = "https://api.adsabs.harvard.edu/v1/search/query"
+_SEARCH = "https://api.scixplorer.org/v1/search/query"
 _CHUNK = 20
 
 

@@ -1,5 +1,5 @@
 {
-  "useCache": true,
+  "useCache": false,
   "hideExcluded": false,
   "recencyBoost": "0",
   "downrankedFoldersFilters": [],
@@ -14,7 +14,6 @@
   "aiImageIndexing": false,
   "unsupportedFilesIndexing": "default",
   "splitCamelCase": false,
-  "openInNewPane": true,
   "vimLikeNavigationShortcut": false,
   "ribbonIcon": true,
   "showExcerpt": true,
@@ -39,5 +38,6 @@
   "welcomeMessage": "1.21.0",
   "verboseLogging": false,
   "DANGER_httpHost": null,
-  "DANGER_forceSaveCache": false
+  "DANGER_forceSaveCache": false,
+  "openInNewPane": true
 }

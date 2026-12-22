@@ -18,7 +18,10 @@ Parse the request into one of five types (ask if genuinely ambiguous):
    in parallel (k≈8), plus lexical grep of `obsidian/` for exact object
    names / rare identifiers; Hebrew questions retrieved twice (Hebrew +
    English); expand promising chunks with `get_neighbors` and Read the
-   actual notes.
+   actual notes. If the topic is a **literature** synthesis (what is known,
+   what has been published or tested), also search SciX and report the search
+   coverage, per [../ask/literature-search.md](../ask/literature-search.md);
+   cite SciX-only papers by SciX URL and mark them as not in the vault.
 2. **Named note(s)** — Read them fully; follow 1-hop wikilinks that look
    load-bearing.
 3. **Meeting note** — a dated journal note
@@ -45,6 +48,10 @@ Structure by type:
 
 Cite every claim as a `[[wikilink]]` to its source note or paper. Preserve
 Hebrew/RTL verbatim.
+
+Papers tagged `AICitizenScience` (AI-driven, non-professional, not peer
+reviewed) are used with caution and flagged where cited, as in step 4 of the
+`ask` skill.
 
 ## 3. Ask: save or ephemeral?
 

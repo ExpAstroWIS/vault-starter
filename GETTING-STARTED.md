@@ -166,6 +166,8 @@ Some example asks and the skills they map to:
 | "What's new on arXiv in my areas this week?" | `/arxiv-digest` |
 | "Turn my 'conference todo' note into a project" | `/note2project` |
 | "What changed in my vault this week?" | `/weekly-review` |
+| "Which papers did I import this month?" | `/whats-new` |
+| "Make a podcast episode about my common-envelope notes" | `/podcast` |
 
 That includes the **advanced setup** itself: instead of following
 [docs/SETUP-ADVANCED.md](docs/SETUP-ADVANCED.md) by hand, start a Claude Code

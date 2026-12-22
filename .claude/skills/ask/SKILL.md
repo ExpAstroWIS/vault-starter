@@ -43,6 +43,20 @@ For each promising hit:
   and read its summary / "relevance to my work" section instead of trusting
   the raw chunk.
 
+- **Check for the citizen-science flag.** A paper note tagged `AICitizenScience`
+  (it opens with a `[!warning] AI-driven citizen science, not peer reviewed`
+  callout) is AI-driven work by a non-professional author that no referee has
+  checked. When a hit comes from such a paper, PDF chunks included, look for
+  the same claim in other vault sources.
+
+## 3b. External search: only when asked
+
+By default this skill searches **the vault only**. Search outside it (SciX, formerly ADS)
+only when the user asks for it, in the question ("...and check SciX" or "ADS", "search
+the literature too") or by accepting the offer of step 5. When they do, follow
+[literature-search.md](literature-search.md): citation-based SciX queries first,
+and report which sources were used and which topics returned nothing.
+
 ## 4. Synthesize
 
 Write the answer directly in the conversation:
@@ -54,20 +68,37 @@ Write the answer directly in the conversation:
 - **Keep three registers separate and explicit**:
   - *Your notes say* — drawn from the user's own notes/journal.
   - *The paper says* — drawn from a paper note/PDF.
+  - *SciX (not in the vault)* — only when an external search was asked for
+    (step 3b): papers found on SciX, linked by SciX URL, with a note when only
+    the abstract was read.
   - *Background (not in the vault)* — anything from general/model knowledge.
     Label it as such; never let it blend in unlabeled with vault-grounded claims.
+- **Use AI citizen-science papers with caution, and say so.** For a paper
+  flagged `AICitizenScience` (step 3): never let it be the unmarked basis of a
+  claim. Prefer a peer-reviewed or professional source for the same point when
+  the vault has one. Where it is cited, say in the sentence itself that the
+  source is AI-driven citizen science and not peer reviewed, and whether
+  anything else in the vault supports the claim. Repeat the flag next to the
+  paper in the Sources line.
 - **End with a Sources line** — a flat list of the wikilinked notes consulted.
+- **Say what was searched.** When only the vault was searched, state it
+  explicitly in the answer (e.g. "Searched the vault only; nothing outside it
+  was checked"), so the answer is not read as covering the literature.
 - **If retrieval is thin**, say so plainly and show the best near-misses
   instead of stretching a weak match into a confident answer.
 
-## 5. Offer follow-ups sparingly
+## 5. Offer follow-ups
 
-Only if natural — e.g. "want this saved as a note?" See Non-goals below for
-what that entails; don't do it unprompted.
+- **Always offer an external search** when only the vault was searched: one
+  line offering to search SciX for the same question. Do it only on a yes.
+- Other follow-ups sparingly, only if natural — e.g. "want this saved as a
+  note?" See Non-goals below for what that entails; don't do it unprompted.
 
 ## Non-goals
 
-- **No web research.** Answer from the vault only.
+- **No external search unless asked.** Answer from the vault only. An SciX
+  search (step 3b) runs only when the user asks for it or accepts the offer of
+  step 5. No general web search.
 - **No vault writes by default.** The answer lives in the conversation. Only on
   **explicit** user request, save it as a new flat note in `obsidian/`, with the
   AI-generated callout per `CLAUDE.md`:
@@ -92,4 +123,5 @@ what that entails; don't do it unprompted.
 
 This vault holds unpublished personal research. Never send note/paper contents
 to third-party services as part of answering — only use `notebook-kb`, Grep,
-and Read against the local vault.
+and Read against the local vault. A SciX search, when the user asks for one (step 3b), sends bibliographic
+query terms only (topics, author names, bibcodes), never note contents.

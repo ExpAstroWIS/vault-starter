@@ -14,6 +14,10 @@ views:
       - file.mtime
       - file.embeds
     sort:
+      - property: file.name
+        direction: ASC
+      - property: paper_authors
+        direction: ASC
       - property: file.mtime
         direction: DESC
       - property: file.embeds

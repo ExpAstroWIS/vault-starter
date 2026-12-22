@@ -70,9 +70,9 @@ fills in the vault's placeholders, and tells you what works right away.
 
 ## What you get
 
-Eleven skills, invoked by typing `/name` in Claude Code. Most work
+Thirteen skills, invoked by typing `/name` in Claude Code. Most work
 immediately; a few need the optional "machinery" layer (a Python environment
-and an ADS key) described in [docs/SETUP-ADVANCED.md](docs/SETUP-ADVANCED.md).
+and a SciX/ADS key) described in [docs/SETUP-ADVANCED.md](docs/SETUP-ADVANCED.md).
 
 | Skill | What it does | Needs advanced setup? |
 |---|---|---|
@@ -82,10 +82,12 @@ and an ADS key) described in [docs/SETUP-ADVANCED.md](docs/SETUP-ADVANCED.md).
 | `/digest` | Synthesize notes, meetings, or projects into a structured digest | No |
 | `/notebook-maintenance` | Sweep new/edited notes and route them to the right skill | No |
 | `/deadlines` | Refresh proposal/grant deadline tasks from the web | No |
-| `/newpaper` | Import a paper (PDF + note + BibTeX) from an ADS/arXiv id or DOI | Yes |
-| `/arxiv-digest` | Survey recent arXiv/ADS literature, ranked by relevance to your projects | Yes |
-| `/citations` | Check ADS for new citations to your own papers | Yes |
-| `/export` | Turn vault content into slides, PDF, DOCX, email, or WhatsApp text | Yes |
+| `/whats-new` | Overview of what entered your vault in any time window, papers first, optionally by topic | No |
+| `/newpaper` | Import a paper (PDF + note + BibTeX) from a SciX/ADS/arXiv id or DOI | Yes |
+| `/arxiv-digest` | Survey recent arXiv/SciX literature, ranked by relevance to your projects | Yes |
+| `/citations` | Check SciX (formerly ADS) for new citations to your own papers | Yes |
+| `/export` | Turn vault content into slides, a PDF or HTML page, DOCX, email, or WhatsApp text | Yes |
+| `/podcast` | Turn vault content into a two-host audio episode (MP3), synthesized offline | Yes |
 | `/ask` | Answer research questions from your own notes and papers (semantic search) | Yes |
 
 ## Next

@@ -198,10 +198,10 @@ plugins") and mention that Home's board and stats stay blank until **Dataview**
 is installed. Then tell the user where they stand:
 
 - **Work right now, no extra setup:** `weekly-review`, `note2project`,
-  `digest`, `notebook-maintenance`, `deadlines`.
+  `digest`, `notebook-maintenance`, `deadlines`, `whats-new`.
 - **Need the machinery layer** (`docs/SETUP-ADVANCED.md`: conda envs, ADS API
-  token, KB index): `newpaper`, `arxiv-digest`, `citations`, `export`,
-  `ask` (semantic search).
+  token, KB index, Piper voices): `newpaper`, `arxiv-digest`, `citations`,
+  `export`, `ask` (semantic search), `podcast` (offline speech synthesis).
 
 If they answered "machinery now" in Step 2, point them at
 `docs/SETUP-ADVANCED.md` and offer to walk through it together after setup

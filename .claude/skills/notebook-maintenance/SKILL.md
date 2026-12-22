@@ -51,19 +51,19 @@ If `last_run` is null in incremental mode, say so — there was no timestamp
 baseline, so only git-changed notes were detected.
 
 Then run the **arXiv-published check** (network; sends only public bibcodes to
-ADS, never note contents):
+SciX, never note contents):
 
 - `cd scripts && python -m maintenance_pkg.arxiv_updates`
 
 Its JSON lists every paper whose BibTeX note is not yet final — still
 **arXiv-only**, or an **advance-access record** (`tmp` in the bibcode volume
 field, e.g. `2026MNRAS.tmp.1264C`, whose PDF is the unedited/early manuscript) —
-each with `published_bibcode` (non-null when ADS now has a newer version:
+each with `published_bibcode` (non-null when SciX now has a newer version:
 arXiv→journal, arXiv→advance-access, or advance-access→final) and the local
 PDF's annotation evidence: `pdf_annotations` (annotations embedded in the PDF
 file itself) and `pdfpp_refs` (pdf++ `#page=…&selection=…` /
 `&rect=…` / `&annotation=…` links to it from notes). If the helper fails
-(offline, missing ADS token), report that and continue the run without this
+(offline, missing SciX token), report that and continue the run without this
 check — never let it block the rest of maintenance.
 
 ## 2. Survey — present ONE plan, then get a single go-ahead
@@ -235,7 +235,7 @@ step 5 once per run):
 
 - **Generated note content uses Opus** (paper summaries via newpaper, any prose).
   Enrichment wikilinking is judgment work — keep it on Opus per CLAUDE.md.
-- Privacy: only public identifiers go to ADS/arXiv (newpaper and the
+- Privacy: only public identifiers go to SciX/arXiv (newpaper and the
   arXiv-published check both send bibcodes only). Never paste note contents to
   external services.
 - Preserve Hebrew/RTL and other Unicode verbatim.

@@ -10,9 +10,9 @@ _DOI_RE = re.compile(r"(10\.\d{4,9}/\S+)")
 
 def classify(s: str) -> tuple[str, str]:
     s = s.strip()
-    # ADS abstract URL -> extract bibcode segment after /abs/
-    if "adsabs.harvard.edu" in s:
-        m = re.search(r"/abs/([^/]+)", s)
+    # ADS / SciX abstract URL -> extract bibcode segment after /abs/
+    if "adsabs.harvard.edu" in s.lower() or "scixplorer.org" in s.lower():
+        m = re.search(r"/abs/([^/?#]+)", s)
         if m:
             from urllib.parse import unquote
             return ("bibcode", unquote(m.group(1)))

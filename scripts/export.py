@@ -3,7 +3,7 @@
 """Render an export-intermediate markdown draft into a shareable format.
 
 Usage:
-  python scripts/export.py DRAFT.md --format pptx|beamer|marp|latex|docx|odt|email|whatsapp
+  python scripts/export.py DRAFT.md --format pdf|html|pptx|beamer|marp|latex|docx|odt|email|whatsapp
                            [--outdir DIR] [--vault DIR]
 
 The draft is the medium-adapted markdown written by the /export skill, with
@@ -29,6 +29,7 @@ STYLE_FOR = {
     "marp": "markdown", "email": "plain",
     "whatsapp": "plain",
     "beamer": "latex", "latex": "latex",
+    "html": "markdown", "pdf": "markdown",  # HTML/PDF docs
 }
 
 
@@ -66,6 +67,8 @@ def main(argv=None) -> int:
     try:
         outputs = render.render(resolved, args.format, outdir, stem, bib_path=bib)
     except render.RenderError as e:
+        for p in e.outputs:  # artifacts written before the failure
+            print(p)
         print(f"RENDER FAILED — resolved markdown kept at {resolved}\n{e}",
               file=sys.stderr)
         return 1

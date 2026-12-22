@@ -1,12 +1,12 @@
 ---
 name: export
-description: Export vault content or a conversation answer to a shareable format — slides (pptx / Beamer / Marp), documents (LaTeX PDF / DOCX / ODT), an email draft, or a WhatsApp message. Use when the user says "export ...", "make slides from/about ...", "turn this into a doc/PDF", "draft an email about ...", or "make a WhatsApp message from ..." (optionally with a figure from the paper attached). For synthesis-first requests ("make slides about X from my notes"), run the digest skill first, then export its output.
+description: Export vault content or a conversation answer to a shareable format — slides (pptx / Beamer / Marp), documents (themed PDF / HTML, LaTeX PDF, DOCX, ODT), an email draft, or a WhatsApp message. Use when the user says "export ...", "make slides from/about ...", "turn this into a doc/PDF", "draft an email about ...", or "make a WhatsApp message from ..." (optionally with a figure from the paper attached). For synthesis-first requests ("make slides about X from my notes"), run the digest skill first, then export its output.
 ---
 
 # Export
 
 Render content into a shareable artifact. All rendering is **local**
-(pandoc / xelatex / marp); never upload note content anywhere, and never
+(pandoc / xelatex / marp / headless Chrome); never upload note content anywhere, and never
 send anything — email and WhatsApp outputs are copy-paste drafts.
 
 ## 1. Determine what and which format
@@ -15,15 +15,17 @@ send anything — email and WhatsApp outputs are copy-paste drafts.
   more named vault notes (Read them). If the request needs vault-wide
   synthesis first ("slides about X from my notes"), run the **digest** skill
   (ephemeral is fine), then export the digest.
-- **Format:** `pptx` (LibreOffice / Google Slides), `beamer`, `marp`,
-  `latex` (doc PDF), `docx`, `odt`, `email`, `whatsapp`. If ambiguous
-  ("slides"), ask which one.
+- **Format:** `pdf` (themed doc PDF), `html` (themed doc page), `pptx`
+  (LibreOffice / Google Slides), `beamer`, `marp`, `latex` (LaTeX doc PDF),
+  `docx`, `odt`, `email`, `whatsapp`. If ambiguous ("slides"), ask which one.
+  For a document ("a doc", "a PDF", "a report") the default is `pdf`,
+  rendered locally (pandoc HTML → headless Chrome). Use `latex` only when the user asks for LaTeX by name.
 
 ## 2. Write the medium-adapted draft
 
 Write a draft markdown to the session scratchpad, **keeping `[[wikilinks]]`
 and `![[image embeds]]` intact** — the CLI resolves them (paper links become
-author-year citations with ADS/arXiv/DOI links; `[@key]` citations + refs.bib
+author-year citations with SciX/arXiv/DOI links; `[@key]` citations + refs.bib
 for beamer/latex). Alias paper links with an author-year display
 (`[[Author et al (YYYY) - Title|Author et al. YYYY]]`) so any link whose
 BibTeX pair is missing still degrades to readable text. Give the draft file a
@@ -42,13 +44,18 @@ Adapt the *content* to the medium:
   `$10^{-12}$`) — the slide fonts lack many Unicode glyphs; and if the draft
   cites papers, end it with an empty `# References` slide so the bibliography
   gets its own frame. Beamer uses the metropolis theme (16:9) when installed.
-- **Doc (latex/docx/odt):** structured prose with sections; a short
-  abstract/summary paragraph up top.
+- **Doc (pdf/html/latex/docx/odt):** structured prose with sections; a short
+  abstract/summary paragraph up top. For the themed `pdf`/`html`, the `# H1`
+  is the title, an optional `Subtitle: ...` line directly under it the
+  subtitle, and an all-italic first paragraph (`*...*`) becomes the lede box;
+  write Unicode symbols (η, ≈, ±, −) as they are — the LaTeX-maths
+  substitution advice above is for beamer/latex only (real equations in
+  `$...$` still work, rendered as MathML).
 - **Email:** first line `Subject: ...`, then a greeting, short prose
   paragraphs, and a sign-off with the user's name. No markdown headers.
 - **WhatsApp:** short blocks, `*bold*` / `_italics_` (WhatsApp syntax),
   a few fitting emojis 🙂, plain URLs. No headers, no long paragraphs.
-  A paper `[[wikilink]]` already resolves to author-year + ADS URL, so don't
+  A paper `[[wikilink]]` already resolves to author-year + SciX URL, so don't
   add a separate `Paper: <url>` line for the same paper.
   On request, attach a paper figure — see below.
 
@@ -89,7 +96,7 @@ python scripts/export.py <draft.md> --format <fmt>
 ```
 
 Outputs land in `exports/YYYY-MM-DD-<slug>/` (git-ignored) and are printed
-one per line. On `RENDER FAILED`, read the stderr, fix the draft or tool
+one per line (`pdf` prints both the HTML and the PDF). On `RENDER FAILED`, read the stderr, fix the draft or tool
 issue, and rerun — the resolved markdown is always kept.
 
 ## 4. Report

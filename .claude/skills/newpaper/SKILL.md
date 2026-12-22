@@ -1,11 +1,11 @@
 ---
 name: newpaper
-description: Add a paper to the vault (PDF + paper note + BibTeX note) from an ADS bibcode, ADS/arXiv URL, arXiv id, or DOI. Use when the user wants to add/import a paper or reference to the notebook.
+description: Add a paper to the vault (PDF + paper note + BibTeX note) from a bibcode, SciX/ADS/arXiv URL, arXiv id, or DOI. Use when the user wants to add/import a paper or reference to the notebook.
 ---
 
 # Add a paper to the vault
 
-The user wants to add a paper to the vault, identified by an ADS bibcode, ADS/arXiv
+The user wants to add a paper to the vault, identified by a bibcode, SciX/ADS/arXiv
 URL, arXiv id, or DOI. Paper + BibTeX notes are created under `obsidian/papers/`; the
 PDF goes in `papers/` (git-ignored) and is **linked, not embedded**.
 
@@ -63,6 +63,26 @@ Steps:
    `CLAUDE.md`. This is generated prose → use a capable model. If no PDF could be filed,
    either generate a lighter summary from the abstract (and mark it "from the abstract")
    or skip the summary and say so — never fabricate numbers/methods you can't verify.
+4b. **Flag AI-driven citizen science.** While reading the PDF, check whether the paper
+   is **all three** of: (i) not peer reviewed (a preprint or Zenodo record with no journal
+   reference); (ii) by authors with no research affiliation (e.g. "independent researcher");
+   and (iii) AI-driven by its own account (it states that AI systems did the analysis,
+   wrote the code or drafted the manuscript). A professional paper that merely acknowledges
+   AI assistance, and an ordinary preprint by researchers, do **not** qualify. If unsure,
+   ask the user. When it qualifies:
+   - add the tag `AICitizenScience` to the paper note's frontmatter `tags`;
+   - insert, directly above the AI-summary callout, a warning in this form (quote the
+     paper's own statement of its AI use, do not paraphrase it into something stronger):
+     ```
+     > [!warning] AI-driven citizen science, not peer reviewed
+     > *Added by <model> on <YYYY-MM-DD>.*
+     >
+     > Treat the results with caution. <what the paper says about its authorship, AI use and review>
+     ```
+   - say the same in the summary's **Caveats** line;
+   - in step 5, every link to it written into another note carries the flag
+     "(AI-driven citizen science, not peer reviewed)" right after the link;
+   - mention it in the final report (step 8).
 5. Cross-link the new paper into the rest of the vault (both ways):
    - **Into other notes:** search for topics, papers, projects, or people the new paper
      relates to (use the resolved title/abstract/authors and confirmed topic tags) and add
@@ -97,5 +117,5 @@ Steps:
    once at the end, not per paper.
 8. Report what was created/changed, with paths.
 
-Privacy: only the public identifier is sent to ADS/arXiv/publisher. Never paste note
+Privacy: only the public identifier is sent to SciX/arXiv/publisher. Never paste note
 contents elsewhere.
